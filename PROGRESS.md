@@ -1,9 +1,11 @@
 ## Progress
 - [x] Phase 0: Setup
 - [x] Phase 1: Normal visualizer
-- [x] Phase 2: Lambert (shader working; check-in Q3 and Q6 to revisit)
-- [ ] Phase 2b: Vertex vs pixel lighting (attempted, not finished)
-- [ ] Phase 3: Blinn-Phong
-Concepts so far: normals, dot product = |A||B|cos(theta), semantics, vertex vs fragment,
-interpolation, OS/WS spaces, remapping, normalization, URP Light struct (direction points TOWARD light),
-CBUFFER/SRP Batcher, clamp, terminator, N.L naming
+- [x] Phase 2: Lambert + vertex vs pixel
+- [x] Phase 3: Blinn-Phong (pending your confirmation it works)
+- [ ] Phase 4: Toon (scaffold given: floor quantization, smoothstep, frac)
+- [ ] Phase 5: Rim
+- [ ] Phase 6: Playground UI + portfolio
+Overall: ~35%
+Concepts added: why H must be normalized (|H| scales the dot product),
+diffuse+specular not energy conserving, quantization, smoothstep, frac
