@@ -61,6 +61,8 @@ Shader "Playground/Rim"
                 float NdotL = max(dot(N, L), 0.0);
                 float3 diffuse = NdotL * mainLight.color * _BaseColor.rgb;
 
+                float3 ambient = SampleSH(N) * _BaseColor.rgb;
+
                 // --- Rim: new ---
                 float3 V = normalize(_WorldSpaceCameraPos - IN.positionWS);
                 float NdotV = saturate(dot(N, V));
@@ -68,7 +70,7 @@ Shader "Playground/Rim"
                 rim = pow(rim, _RimPower);
                 float3 rimColor = rim * _RimIntensity * _RimColor.rgb;
 
-                return half4(diffuse + rimColor, 1);
+                return half4(diffuse + rimColor + ambient, 1);
             }
             ENDHLSL
         }

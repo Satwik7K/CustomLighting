@@ -48,9 +48,11 @@ Shader "Playground/Lambert"
                 float3 N = normalize(IN.normalWS);
                 Light mainLight = GetMainLight();
 
+                float3 ambient = SampleSH(N) * _BaseColor.rgb;
+
                 float3 L = mainLight.direction;
                 float NdotL = max(dot(N, L), 0.0);
-                float3 finalColor = NdotL * mainLight.color * _BaseColor.rgb;
+                float3 finalColor = NdotL * mainLight.color * _BaseColor.rgb + ambient;
 
                 return half4(finalColor, 1);
             }

@@ -54,6 +54,8 @@ Shader "Playground/Toon"
                 float3 L = mainLight.direction;
                 float NdotL = max(dot(N, L), 0.0);
 
+                float3 ambient = SampleSH(N) * _BaseColor.rgb;
+
                 float x    = NdotL * _Bands;              // stretch 0..1 to 0..bands
                 float band = floor(x);                    // which band: 0, 1, 2, ...
                 float f    = frac(x);                     // position inside the band, 0..1
@@ -61,7 +63,7 @@ Shader "Playground/Toon"
                 float s    = smoothstep(0.5 - soft, 0.5 + soft, f);
                 float stepped = (band + s) / _Bands;
 
-                float3 finalColor = stepped * mainLight.color * _BaseColor.rgb;
+                float3 finalColor = stepped * mainLight.color * _BaseColor.rgb + ambient;
 
                 return half4(finalColor, 1);
             }

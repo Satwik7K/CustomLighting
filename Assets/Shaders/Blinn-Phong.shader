@@ -59,6 +59,8 @@ Shader "Playground/BlinnPhong"
                 float NdotL = max(dot(N, L), 0.0);
                 float3 diffuse = NdotL * mainLight.color * _BaseColor.rgb;
 
+                float3 ambient = SampleSH(N) * _BaseColor.rgb;
+
                 // --- Specular ---
                 float3 V = normalize(_WorldSpaceCameraPos - IN.positionWS);
                 float3 H = normalize(L + V);
@@ -67,7 +69,7 @@ Shader "Playground/BlinnPhong"
                 if (NdotL <= 0.0) spec = 0.0;
                 float3 specular = spec * _SpecIntensity * mainLight.color;
 
-                return half4(diffuse + specular, 1);
+                return half4(diffuse + specular + ambient, 1);
             }
             ENDHLSL
         }
